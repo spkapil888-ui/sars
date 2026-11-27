@@ -3,6 +3,8 @@ import Link from "next/link";
 import { BodyClass } from "@/components/layout/BodyClass";
 import { BpoEngagementSwitcher } from "@/components/bpo/BpoEngagementSwitcher";
 import { BpoFaqAccordion } from "@/components/bpo/BpoFaqAccordion";
+import { BpoHeroVideo } from "@/components/bpo/BpoHeroVideo";
+import { SarsOperationsDesk } from "@/components/bpo/SarsOperationsDesk";
 import { StructuredData } from "@/components/ui/StructuredData";
 import { makePageMetadata } from "@/content/metadata";
 import { getPageByRoute } from "@/content/pages";
@@ -194,28 +196,8 @@ export default function Page() {
                 </div>
               </div>
 
-              <div className="sars-bpo-hero__visual" aria-label="Managed operations command center preview">
-                <figure className="sars-bpo-visual-card">
-                  <Image src="/assets/img/sars-hero-visual.png" alt="Technology-enabled operations dashboard for managed BPO workflows" width={900} height={540} priority />
-                </figure>
-                <div className="sars-bpo-ops-card">
-                  <div>
-                    <span>Live process view</span>
-                    <strong>SARS Operations Desk</strong>
-                  </div>
-                  <ul aria-label="Active support channels">
-                    <li>Voice</li>
-                    <li>Email</li>
-                    <li>Chat</li>
-                    <li>CRM</li>
-                  </ul>
-                  <div className="sars-bpo-ops-card__metrics">
-                    <span><strong>QA</strong> Monitored</span>
-                    <span><strong>SLA</strong> Tracked</span>
-                    <span><strong>Reports</strong> Scheduled</span>
-                  </div>
-                  <p>Escalation flow: Agent -&gt; Team Lead -&gt; Supervisor</p>
-                </div>
+              <div className="sars-bpo-hero__visual" aria-label="Managed operations command center and video preview">
+                <BpoHeroVideo />
               </div>
             </div>
           </section>
@@ -272,19 +254,17 @@ export default function Page() {
             </div>
           </section>
 
-          <section className="sars-bpo-section sars-bpo-omni" data-nav-theme="light" aria-labelledby="bpo-omni-title">
-            <div className="sars-bpo-page__container sars-bpo-omni__grid">
-              <div className="sars-bpo-page__reveal">
-                <p className="sars-bpo-page__eyebrow">Omnichannel Operations</p>
-                <h2 id="bpo-omni-title" className="sars-bpo-page__heading">Every Customer. Every Supported Channel.</h2>
-                <p className="sars-bpo-page__lead">Calls, email, chat, WhatsApp, CRM and ticketing activity can be handled through a unified process view so teams know what happened, what is pending and what needs escalation.</p>
-                <div className="sars-bpo-page__actions">
-                  <a className="sars-bpo-button sars-bpo-button--secondary" href="#bpo-requirement" data-bpo-track="omnichannel_requirement_cta">Plan Your Workflow <Arrow /></a>
+          <section className="sars-bpo-section sars-bpo-omni" id="bpo-operations-desk" data-nav-theme="light" aria-labelledby="bpo-omni-title">
+            <div className="sars-bpo-page__container">
+              <div className="sars-bpo-page__section-head sars-bpo-page__reveal">
+                <div>
+                  <p className="sars-bpo-page__eyebrow">Omnichannel Command Center</p>
+                  <h2 id="bpo-omni-title" className="sars-bpo-page__heading">Every Customer. Every Supported Channel.</h2>
                 </div>
+                <p>Calls, email, chat, WhatsApp, CRM and ticketing activity handled through a unified process view with monitored QA, tracked SLAs, and transparent operational reporting.</p>
               </div>
-              <div className="sars-bpo-channel-board sars-bpo-page__reveal" aria-label="Unified operations channels">
-                {["Voice", "Email", "Live Chat", "WhatsApp", "CRM", "Ticketing", "QA", "Reporting"].map((channel) => <span key={channel}>{channel}</span>)}
-                <strong>Unified Operations View</strong>
+              <div className="sars-bpo-page__reveal">
+                <SarsOperationsDesk />
               </div>
             </div>
           </section>

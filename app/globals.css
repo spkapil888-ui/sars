@@ -1,3 +1,8 @@
+@import "tailwindcss";
+@source "../components/**/*.{js,ts,jsx,tsx}";
+@source "../content/**/*.{js,ts,jsx,tsx}";
+@source "./**/*.{js,ts,jsx,tsx}";
+
 :root {
   --primary-orange: #f57e20;
   --sars-orange: var(--primary-orange);
@@ -264,7 +269,15 @@ svg {
   grid-template-columns: minmax(220px, 1.3fr) repeat(4, minmax(130px, 1fr));
   gap: 36px 28px;
 }
+.sars-footer__social a svg {
+  color: #111111;
+  fill: #111111;
+}
 
+.sars-footer__social a:hover svg {
+  color: #111111 !important;
+  fill: #111111 !important;
+}
 @media (max-width: 1100px) and (min-width: 769px) {
   .sars-footer__grid {
     grid-template-columns: repeat(2, 1fr);
@@ -2526,6 +2539,110 @@ div[class*="cta"][class*="orange"] {
 
 .sars-services-card__link:hover {
   gap: 10px;
+}
+
+/* ============================================================
+   SARS GLOBAL DARK CTA BUTTON STYLE ENFORCEMENT
+   Ensures all buttons/links matching the dark CTA pattern
+   (bg-[#181818] / bg-[#111111] / bg-black) display white text & icon
+   in the normal state, and orange background + black text & icon on hover.
+============================================================ */
+
+/* Utility class overrides for Tailwind v4 */
+.text-white\!,
+[class*="text-white!"] {
+  color: #ffffff !important;
+}
+
+.text-white\! *,
+[class*="text-white!"] span,
+[class*="text-white!"] strong {
+  color: #ffffff !important;
+}
+
+.text-white\! svg,
+[class*="text-white!"] svg {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+}
+
+.hover\:text-black\!:hover,
+[class*="hover:text-black!"]:hover {
+  color: #000000 !important;
+}
+
+.hover\:text-black\!:hover *,
+[class*="hover:text-black!"]:hover span,
+[class*="hover:text-black!"]:hover strong {
+  color: #000000 !important;
+}
+
+.hover\:text-black\!:hover svg,
+[class*="hover:text-black!"]:hover svg {
+  color: #000000 !important;
+  stroke: #000000 !important;
+}
+
+/* Explicit class pattern matching for black/dark CTA buttons across the site */
+a[class*="rounded-full"][class*="bg-[#181818]"],
+a[class*="rounded-full"][class*="bg-[#111111]"],
+a[class*="rounded-full"][class*="bg-black"]:not([class*="bg-black/"]),
+button[class*="rounded-full"][class*="bg-[#181818]"],
+button[class*="rounded-full"][class*="bg-[#111111]"],
+button[class*="rounded-full"][class*="bg-black"]:not([class*="bg-black/"]) {
+  color: #ffffff !important;
+}
+
+a[class*="rounded-full"][class*="bg-[#181818]"] span,
+a[class*="rounded-full"][class*="bg-[#111111]"] span,
+a[class*="rounded-full"][class*="bg-black"]:not([class*="bg-black/"]) span,
+button[class*="rounded-full"][class*="bg-[#181818]"] span,
+button[class*="rounded-full"][class*="bg-[#111111]"] span,
+button[class*="rounded-full"][class*="bg-black"]:not([class*="bg-black/"]) span {
+  color: #ffffff !important;
+}
+
+a[class*="rounded-full"][class*="bg-[#181818]"] svg,
+a[class*="rounded-full"][class*="bg-[#111111]"] svg,
+a[class*="rounded-full"][class*="bg-black"]:not([class*="bg-black/"]) svg,
+button[class*="rounded-full"][class*="bg-[#181818]"] svg,
+button[class*="rounded-full"][class*="bg-[#111111]"] svg,
+button[class*="rounded-full"][class*="bg-black"]:not([class*="bg-black/"]) svg {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+}
+
+a[class*="rounded-full"][class*="bg-[#181818]"]:hover,
+a[class*="rounded-full"][class*="bg-[#111111]"]:hover,
+a[class*="rounded-full"][class*="bg-black"]:not([class*="bg-black/"]):hover,
+button[class*="rounded-full"][class*="bg-[#181818]"]:hover,
+button[class*="rounded-full"][class*="bg-[#111111]"]:hover,
+button[class*="rounded-full"][class*="bg-black"]:not([class*="bg-black/"]):hover,
+a[class*="rounded-full"][class*="bg-[#181818]"]:focus-visible,
+a[class*="rounded-full"][class*="bg-[#111111]"]:focus-visible,
+button[class*="rounded-full"][class*="bg-[#181818]"]:focus-visible,
+button[class*="rounded-full"][class*="bg-[#111111]"]:focus-visible {
+  background-color: #f57e20 !important;
+  color: #000000 !important;
+}
+
+a[class*="rounded-full"][class*="bg-[#181818]"]:hover span,
+a[class*="rounded-full"][class*="bg-[#111111]"]:hover span,
+a[class*="rounded-full"][class*="bg-black"]:not([class*="bg-black/"]):hover span,
+button[class*="rounded-full"][class*="bg-[#181818]"]:hover span,
+button[class*="rounded-full"][class*="bg-[#111111]"]:hover span,
+button[class*="rounded-full"][class*="bg-black"]:not([class*="bg-black/"]):hover span {
+  color: #000000 !important;
+}
+
+a[class*="rounded-full"][class*="bg-[#181818]"]:hover svg,
+a[class*="rounded-full"][class*="bg-[#111111]"]:hover svg,
+a[class*="rounded-full"][class*="bg-black"]:not([class*="bg-black/"]):hover svg,
+button[class*="rounded-full"][class*="bg-[#181818]"]:hover svg,
+button[class*="rounded-full"][class*="bg-[#111111]"]:hover svg,
+button[class*="rounded-full"][class*="bg-black"]:not([class*="bg-black/"]):hover svg {
+  color: #000000 !important;
+  stroke: #000000 !important;
 }
 
 

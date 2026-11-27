@@ -231,7 +231,7 @@ export function IndustryPageTemplate({ data }: IndustryPageTemplateProps) {
                   <Link
                     id="hero-cta-discuss"
                     href="/contact/"
-                    className="group inline-flex min-h-[50px] items-center justify-center gap-3 rounded-full bg-[#181818] px-7 py-3.5 text-sm font-extrabold text-white transition-all duration-300 hover:bg-[#f57e20] hover:text-black shadow-sm"
+                    className="group inline-flex min-h-[50px] items-center justify-center gap-3 rounded-full bg-[#181818] px-7 py-3.5 text-sm font-extrabold text-white! transition-all duration-300 hover:bg-[#f57e20] hover:text-black! shadow-sm"
                   >
                     <span>Discuss Vertical Strategy</span>
                     <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />

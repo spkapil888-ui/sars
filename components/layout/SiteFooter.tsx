@@ -1,8 +1,5 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 
 const navigation = [
   { label: "Services", href: "/services/" },
@@ -36,11 +33,6 @@ const industriesWeServe = [
 ];
 
 export function SiteFooter() {
-  const pathname = usePathname();
-  if (pathname?.startsWith("/industries")) {
-    return null;
-  }
-
   return (
     <footer className="sars-footer">
       <div className="sars-footer__grid">
@@ -110,6 +102,16 @@ export function SiteFooter() {
             >
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2Zm0 2A3.8 3.8 0 0 0 4 7.8v8.4A3.8 3.8 0 0 0 7.8 20h8.4a3.8 3.8 0 0 0 3.8-3.8V7.8A3.8 3.8 0 0 0 16.2 4H7.8Zm4.2 3.35A4.65 4.65 0 1 1 7.35 12 4.65 4.65 0 0 1 12 7.35Zm0 2A2.65 2.65 0 1 0 14.65 12 2.65 2.65 0 0 0 12 9.35Zm4.9-2.62a1.08 1.08 0 1 1-1.08 1.08 1.08 1.08 0 0 1 1.08-1.08Z" fill="currentColor" />
+              </svg>
+            </a>
+            <a
+              href="https://www.facebook.com/sarsglobal.io"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="SARS Global on Facebook"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" fill="currentColor" />
               </svg>
             </a>
           </div>

@@ -291,7 +291,7 @@ export function SiteHeader() {
                 className={`sars-nav__dropdown-trigger${isWhatWeDoActive ? " is-active" : ""}`}
                 aria-expanded={megaOpen}
                 aria-haspopup="true"
-                aria-label="Services — View all services in single page"
+                aria-label="What We Do / Services — View all services in single page"
                 onClick={() => setMegaOpen(false)}
               >
                 <span>Services</span>

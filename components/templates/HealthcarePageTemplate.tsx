@@ -230,7 +230,7 @@ export function HealthcarePageTemplate({ data }: HealthcarePageTemplateProps) {
     <>
       <StructuredData items={[faqSchema, serviceSchema]} />
 
-      <main className="min-h-screen bg-white text-neutral-900 antialiased selection:bg-orange-500 selection:text-white">
+      <main id="main" className="min-h-screen bg-white text-neutral-900 antialiased selection:bg-orange-500 selection:text-white">
         {/* ============================================================
             01 — BREADCRUMBS
         ============================================================ */}
@@ -288,7 +288,7 @@ export function HealthcarePageTemplate({ data }: HealthcarePageTemplateProps) {
                 <div className="mt-8 flex flex-wrap items-center gap-4">
                   <Link
                     href="/contact/"
-                    className="group inline-flex min-h-[50px] items-center justify-center gap-2.5 rounded-full bg-[#111111] px-7 py-3.5 text-sm font-bold text-white transition-all duration-300 hover:bg-orange-500 shadow-md hover:shadow-orange-500/20"
+                    className="group inline-flex min-h-[50px] items-center justify-center gap-2.5 rounded-full bg-[#181818] px-7 py-3.5 text-sm font-bold text-white! transition-all duration-300 hover:bg-[#f57e20] hover:text-black! shadow-md hover:shadow-orange-500/20"
                   >
                     <span>Schedule Industry Consultation</span>
                     <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -712,7 +712,7 @@ export function HealthcarePageTemplate({ data }: HealthcarePageTemplateProps) {
                   <div className="flex flex-wrap items-center gap-4">
                     <Link
                       href="/work/#cloudnine"
-                      className="group inline-flex items-center gap-2 rounded-full bg-[#111111] px-6 py-3 text-sm font-bold text-white transition-colors duration-200 hover:bg-orange-500"
+                      className="group inline-flex items-center gap-2 rounded-full bg-[#181818] px-6 py-3 text-sm font-bold text-white! transition-colors duration-200 hover:bg-[#f57e20] hover:text-black!"
                     >
                       <span>Explore Case Study</span>
                       <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />

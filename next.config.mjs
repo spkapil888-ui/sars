@@ -39,6 +39,11 @@ const nextConfig = {
         source: "/hire-talent/Oldindex.html",
         destination: "/hire-talent/",
         permanent: true
+      },
+      {
+        source: "/blog/:path*",
+        destination: "/insights/",
+        permanent: true
       }
     ];
   }

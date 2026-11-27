@@ -3,6 +3,7 @@ import { NEW_BLOG_POSTS } from "./newBlogs";
 import { SEO_BLOG_POSTS } from "./seoBlogs";
 import { SEPTEMBER_BLOG_POSTS } from "./septemberBlogs";
 import { OCTOBER_BLOG_POSTS } from "./octoberBlogs";
+import { NOVEMBER_BLOG_POSTS } from "./novemberBlogs";
 
 const EXISTING_BLOG_POSTS = [
     {
@@ -140,6 +141,7 @@ const EXISTING_BLOG_POSTS = [
   ] as const satisfies readonly BlogPost[];
 
 export const BLOG_POSTS: readonly BlogPost[] = [
+  ...NOVEMBER_BLOG_POSTS,
   ...OCTOBER_BLOG_POSTS,
   ...SEPTEMBER_BLOG_POSTS,
   ...SEO_BLOG_POSTS,
@@ -154,6 +156,7 @@ export const BLOG_CATEGORIES = [
   "Digital Marketing",
   "Technology Consulting",
   "Website Development",
+  "UI/UX Design",
   "AI & Automation",
   "BPO Services",
   "Talent Solutions"

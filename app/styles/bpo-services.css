@@ -1643,82 +1643,694 @@
   opacity: 0.9;
 }
 
-.sars-bpo-ops-card {
-  position: absolute;
-  right: -8px;
-  bottom: 24px;
-  width: min(420px, 88%);
-  padding: 20px;
-  border: 1px solid rgba(245, 126, 32, 0.18);
-  border-radius: 22px;
-  background: rgba(255, 255, 255, 0.94);
-  box-shadow: 0 22px 58px rgba(71, 34, 8, 0.16);
-  backdrop-filter: blur(14px);
-}
-
-.sars-bpo-ops-card > div:first-child {
-  display: grid;
-  gap: 5px;
-  margin-bottom: 15px;
-}
-
-.sars-bpo-ops-card span {
-  color: var(--bpo-muted);
-  font-size: 0.8rem;
-  font-weight: 700;
-}
-
-.sars-bpo-ops-card strong {
-  font-family: var(--sars-heading-font);
-  font-size: 1.15rem;
-}
-
-.sars-bpo-ops-card ul,
-.sars-bpo-service-card ul {
+/* BPO Hero Video Showcase (Autoplay & Muted with Sound Toggle) - Clean & Unobstructed */
+.sars-bpo-hero-video-wrapper {
+  position: relative;
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin: 0 auto;
 }
 
-.sars-bpo-ops-card li {
-  padding: 8px 10px;
+.sars-bpo-hero-video-glow {
+  position: absolute;
+  top: 15%;
+  left: 50%;
+  transform: translate(-50%, -10%);
+  width: 320px;
+  height: 480px;
+  background: radial-gradient(circle, rgba(245, 126, 32, 0.28) 0%, rgba(245, 126, 32, 0.05) 55%, transparent 75%);
+  filter: blur(48px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.sars-bpo-phone-card {
+  position: relative;
+  z-index: 1;
+  width: min(320px, 86vw);
+  height: 560px;
+  max-height: calc(100vh - 200px);
+  background: #0d0e12;
+  border-radius: 38px;
+  border: 4px solid #1c1d24;
+  box-shadow: 0 25px 70px -15px rgba(245, 126, 32, 0.32), 0 30px 80px rgba(10, 10, 15, 0.5);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+}
+
+.sars-bpo-phone-notch {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90px;
+  height: 20px;
+  background: #000;
+  border-radius: 20px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.sars-bpo-phone-camera {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #1e1e28;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.sars-bpo-phone-header {
+  position: absolute;
+  top: 22px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 4;
+  pointer-events: auto;
+}
+
+.sars-bpo-phone-live-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
   border-radius: 999px;
-  background: var(--bpo-soft);
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.sars-bpo-live-pulse {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #f57e20;
+  box-shadow: 0 0 8px #f57e20;
+  animation: sarsPulse 1.8s infinite;
+}
+
+@keyframes sarsPulse {
+  0% { transform: scale(0.95); opacity: 0.8; }
+  50% { transform: scale(1.3); opacity: 1; }
+  100% { transform: scale(0.95); opacity: 0.8; }
+}
+
+.sars-bpo-sound-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(245, 126, 32, 0.95);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+  box-shadow: 0 4px 14px rgba(245, 126, 32, 0.4);
+}
+
+.sars-bpo-sound-toggle-btn:hover {
+  transform: scale(1.05);
+  background: #ff8c32;
+}
+
+.sars-bpo-sound-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.sars-bpo-hero-video-media {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  background: #000;
+}
+
+/* Phone Video Clean States & Controls (Unobstructed View) */
+.sars-bpo-phone-paused-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(4px);
+  z-index: 6;
+  pointer-events: none;
+}
+
+.sars-bpo-phone-paused-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(245, 126, 32, 0.95);
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  box-shadow: 0 10px 24px rgba(245, 126, 32, 0.4);
+}
+
+/* ==========================================================================
+   SARS Operations Desk - Relocated & Expanded Component Styles
+   ========================================================================== */
+.sars-operations-desk-container {
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid rgba(245, 126, 32, 0.22);
+  border-radius: 30px;
+  padding: clamp(24px, 4vw, 44px);
+  box-shadow: 0 24px 68px rgba(71, 34, 8, 0.09);
+  position: relative;
+  overflow: hidden;
+}
+
+.sars-operations-desk-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid rgba(20, 20, 20, 0.08);
+}
+
+.sars-operations-desk-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 680px;
+}
+
+.sars-operations-desk-badge-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #fff4ea;
+  border: 1px solid rgba(245, 126, 32, 0.3);
   color: var(--bpo-orange-dark);
-  font-size: 0.8rem;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.sars-operations-desk-title {
+  margin: 4px 0 0;
+  color: #141414;
+  font-family: var(--sars-heading-font);
+  font-size: clamp(1.45rem, 2.8vw, 2.2rem);
+  font-weight: 700;
+  line-height: 1.12;
+}
+
+.sars-operations-desk-subtitle {
+  margin: 0;
+  color: rgba(20, 20, 20, 0.68);
+  font-size: 0.94rem;
+  line-height: 1.6;
+}
+
+.sars-operations-desk-kpi-pill {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 18px;
+  border-radius: 18px;
+  background: #fff8f2;
+  border: 1px solid rgba(245, 126, 32, 0.25);
+  box-shadow: 0 8px 24px rgba(245, 126, 32, 0.08);
+}
+
+.sars-operations-kpi-icon {
+  color: var(--bpo-orange);
+  flex-shrink: 0;
+}
+
+.sars-operations-desk-kpi-pill div {
+  display: flex;
+  flex-direction: column;
+}
+
+.sars-operations-desk-kpi-pill strong {
+  color: #141414;
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+.sars-operations-desk-kpi-pill span {
+  color: var(--bpo-orange-dark);
+  font-size: 0.74rem;
   font-weight: 700;
 }
 
-.sars-bpo-ops-card__metrics {
+.sars-operations-desk-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  margin: 14px 0;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 26px;
+  align-items: start;
 }
 
-.sars-bpo-ops-card__metrics span {
+.sars-operations-desk-left,
+.sars-operations-desk-right {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sars-operations-desk-channel-tabs {
   display: grid;
-  gap: 3px;
-  min-height: 54px;
-  padding: 10px;
-  border-radius: 14px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.sars-operations-desk-channel-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: #fbf9f6;
+  border: 1px solid rgba(20, 20, 20, 0.08);
+  text-align: left;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.22s ease;
+}
+
+.sars-operations-desk-channel-btn:hover {
+  border-color: rgba(245, 126, 32, 0.35);
   background: #fff8f2;
+  transform: translateY(-2px);
 }
 
-.sars-bpo-ops-card__metrics strong {
-  color: var(--bpo-orange-dark);
-  font-size: 0.84rem;
+.sars-operations-desk-channel-btn.is-active {
+  border-color: var(--bpo-orange);
+  background: #fff4ea;
+  box-shadow: 0 10px 24px rgba(245, 126, 32, 0.12);
 }
 
-.sars-bpo-ops-card p {
-  margin: 0;
-  color: rgba(20, 20, 20, 0.64);
+.sars-operations-channel-icon-wrap {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid rgba(20, 20, 20, 0.08);
+  color: var(--bpo-orange);
+  flex-shrink: 0;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.sars-operations-desk-channel-btn.is-active .sars-operations-channel-icon-wrap {
+  background: var(--bpo-orange);
+  color: #ffffff;
+  border-color: var(--bpo-orange);
+}
+
+.sars-operations-channel-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.sars-operations-channel-text strong {
+  color: #141414;
   font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.sars-operations-channel-text span {
+  color: rgba(20, 20, 20, 0.58);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.sars-operations-channel-active-indicator {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--bpo-orange);
+}
+
+.sars-operations-channel-spotlight {
+  padding: 18px 20px;
+  border-radius: 18px;
+  background: #fffaf5;
+  border: 1px solid rgba(245, 126, 32, 0.2);
+}
+
+.sars-operations-spotlight-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.sars-operations-spotlight-tag {
+  color: var(--bpo-orange-dark);
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.sars-operations-spotlight-metric {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.sars-operations-spotlight-metric strong {
+  color: #141414;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.sars-operations-spotlight-metric small {
+  color: rgba(20, 20, 20, 0.6);
+  font-size: 0.74rem;
+}
+
+.sars-operations-spotlight-desc {
+  margin: 0;
+  color: rgba(20, 20, 20, 0.72);
+  font-size: 0.88rem;
+  line-height: 1.58;
+}
+
+.sars-operations-squad-callout {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: #fdf4ec;
+  border: 1px solid rgba(245, 126, 32, 0.28);
+}
+
+.sars-operations-check-icon {
+  color: var(--bpo-orange);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.sars-operations-squad-callout div strong {
+  display: block;
+  color: #9c3f05;
+  font-size: 0.88rem;
+  font-weight: 800;
+  margin-bottom: 3px;
+}
+
+.sars-operations-squad-callout div p {
+  margin: 0;
+  color: rgba(20, 20, 20, 0.68);
+  font-size: 0.82rem;
   line-height: 1.5;
 }
+
+.sars-operations-metrics-trio {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.sars-operations-metric-card {
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: #fffaf6;
+  border: 1px solid rgba(245, 126, 32, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sars-operations-metric-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: rgba(20, 20, 20, 0.58);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.sars-operations-metric-value {
+  color: var(--bpo-orange-dark);
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.sars-operations-metric-sub {
+  margin: 0;
+  color: rgba(20, 20, 20, 0.6);
+  font-size: 0.72rem;
+  line-height: 1.4;
+}
+
+.sars-operations-escalation-card {
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: #ffffff;
+  border: 1px solid rgba(20, 20, 20, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sars-operations-escalation-label {
+  color: rgba(20, 20, 20, 0.62);
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.sars-operations-escalation-steps {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sars-operations-escalation-step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sars-escalation-num {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--bpo-soft);
+  color: var(--bpo-orange);
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.sars-operations-escalation-step div {
+  display: flex;
+  flex-direction: column;
+}
+
+.sars-operations-escalation-step strong {
+  color: #141414;
+  font-size: 0.8rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.sars-operations-escalation-step span {
+  color: rgba(20, 20, 20, 0.55);
+  font-size: 0.7rem;
+}
+
+.sars-escalation-arrow {
+  color: rgba(20, 20, 20, 0.3);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.sars-operations-live-feed {
+  border-radius: 18px;
+  background: #111215;
+  color: #ffffff;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sars-operations-feed-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.6);
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sars-operations-feed-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 8px #10b981;
+}
+
+.sars-operations-feed-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.sars-operations-feed-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.sars-operations-feed-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.sars-operations-feed-item-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sars-operations-feed-channel {
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.sars-operations-feed-badge {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.sars-operations-feed-time {
+  margin-left: auto;
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 0.68rem;
+}
+
+.sars-operations-feed-text {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.76rem;
+  line-height: 1.45;
+}
+
+.sars-operations-desk-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(20, 20, 20, 0.08);
+}
+
+.sars-operations-desk-footer-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(20, 20, 20, 0.72);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.sars-operations-cta-btn {
+  min-height: 44px !important;
+  padding: 0 20px !important;
+  font-size: 0.88rem !important;
+}
+
+@media (max-width: 960px) {
+  .sars-operations-desk-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .sars-operations-desk-channel-tabs {
+    grid-template-columns: 1fr;
+  }
+
+  .sars-operations-metrics-trio {
+    grid-template-columns: 1fr;
+  }
+
+  .sars-operations-escalation-steps {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .sars-escalation-arrow {
+    transform: rotate(90deg);
+    margin-left: 10px;
+  }
+
+  .sars-operations-desk-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .sars-operations-cta-btn {
+    width: 100% !important;
+  }
+}
+
 
 .sars-bpo-model__grid,
 .sars-bpo-services-grid,
@@ -2281,17 +2893,6 @@
     border-radius: 22px;
   }
 
-  .sars-bpo-ops-card {
-    position: relative;
-    right: auto;
-    bottom: auto;
-    width: 100%;
-    margin-top: -34px;
-  }
-
-  .sars-bpo-ops-card__metrics {
-    grid-template-columns: 1fr;
-  }
 
   .sars-bpo-layer {
     grid-template-columns: 1fr;

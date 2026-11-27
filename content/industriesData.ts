@@ -184,7 +184,7 @@ export const INDUSTRIES_DATA: Record<string, IndustryData> = {
     title: "Healthcare Digital Solutions & Patient Support | SARS Global",
     heroHeadline: "Healthcare & Patient Wellness",
     heroSubheadline: "Build patient trust, educate communities with medically sound content, streamline digital scheduling, and deliver compassionate, privacy-conscious patient support operations.",
-    badges: ["Patient Education & Editorial", "Privacy-Conscious Workflows", "Inbound Patient Care Support", "Medical SEO & Local Map Pack", "Appointment Scheduling Automation", "Community Moderation"],
+    badges: ["Patient Education & Editorial", "Data Privacy & Confidentiality", "24/7 Inbound Patient Care BPO", "Medical SEO & Local Map Pack", "Appointment Scheduling Automation", "Community Moderation"],
     challenges: {
       title: "The Sensitivity of Healthcare Digital Engagement",
       description: "Healthcare depends on trust, medical authority and responsible patient communication. Inaccurate information, aggressive tactics, or careless data handling undermine provider reputation.",
